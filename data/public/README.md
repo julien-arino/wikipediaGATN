@@ -68,3 +68,5 @@ which differ from the GPL that covers the `wikipediaGATN` source code:
 
 If you redistribute or build on this dataset, please credit both sources (and
 cite `wikipediaGATN` itself; see [`CITATION.cff`](../../CITATION.cff)).
+
+Data extracted on 2026-11-28.

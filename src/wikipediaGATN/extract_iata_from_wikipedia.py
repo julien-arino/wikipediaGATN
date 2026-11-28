@@ -25,6 +25,7 @@ from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from ._http import get_with_retry
 from ._meta import USER_AGENT
 from .paths import TEMP_RESULTS_DIR
 
@@ -161,10 +162,11 @@ def _extract_iata_from_wikipedia_page(url: str, verbose: bool = False) -> dict:
         return result
 
     try:
-        response = requests.get(
+        response = get_with_retry(
             url,
             headers={"User-Agent": _USER_AGENT},
             timeout=10,
+            getter=requests.get,
         )
         response.raise_for_status()
     except requests.exceptions.RequestException as exc:

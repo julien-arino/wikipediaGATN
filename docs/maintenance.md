@@ -10,9 +10,8 @@ This workflow performs the following steps:
 1. **Snapshot the baseline**: It copies the currently committed `data/public/` aside so the rebuild can be compared against it.
 2. **Incremental Update**: It runs `python -m wikipediaGATN.refresh_airport_data --target all`, which checks the "last modified" timestamp of every airport page on Wikipedia against the local version. Only pages that have changed since the last crawl are re-fetched.
 3. **Network Re-generation**: It runs `python -m wikipediaGATN.result_processing_network` to rebuild the global connection lists, sparse adjacency matrices, and graph-theoretic export files (GraphML, GEXF, DOT).
-4. **Visualisation Update**: It runs `python -m wikipediaGATN.visualise_gatn` to update the interactive Plotly HTML maps and globes.
-5. **Validation (hard gate)**: It runs `python scripts/validate_refresh.py` to compare the rebuilt passenger and cargo networks against the baseline. The job **fails and stops** if the rebuild looks like a scrape regression rather than a genuine update (see below).
-6. **Open a pull request**: If the data changed and validation passed, it opens (or updates) a pull request on the `automated/weekly-data-refresh` branch via [`peter-evans/create-pull-request`](https://github.com/peter-evans/create-pull-request) rather than pushing straight to `main`. CI runs on the PR like any other change, and the refreshed data is reviewed before it is published.
+4. **Validation (hard gate)**: It runs `python scripts/validate_refresh.py` to compare the rebuilt passenger and cargo networks against the baseline. The job **fails and stops** if the rebuild looks like a scrape regression rather than a genuine update (see below).
+5. **Open a pull request**: If the data changed and validation passed, it opens (or updates) a pull request on the `automated/weekly-data-refresh` branch via [`peter-evans/create-pull-request`](https://github.com/peter-evans/create-pull-request) rather than pushing straight to `main`. CI runs on the PR like any other change, and the refreshed data is reviewed before it is published. Once merged into `main`, `.github/workflows/docs.yml` rebuilds and publishes the interactive Plotly HTML visualisations to GitHub Pages (keeping them out of git history).
 
 ### Why a pull request instead of a direct push?
 

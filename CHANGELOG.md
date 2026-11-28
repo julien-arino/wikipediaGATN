@@ -51,6 +51,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   spikes. The pull-request step is dormant until a `REFRESH_DATA_PAT` repository
   secret is configured (a PAT is required because PRs opened with the default
   token do not trigger CI); see [Data Maintenance](docs/maintenance.md).
+- Stopped committing the six regenerated Plotly HTML visualisations (~46 MB)
+  to `data/public/` on every weekly refresh to prevent git history bloat. The
+  visualisations are now built in `.github/workflows/docs.yml` on push to
+  `main` and published live to GitHub Pages (`visualisations.html`), and
+  ignored in `.gitignore` for local runs.
 - Dropped end-of-life Python 3.10 (EOL 2026-10-01) and added 3.13 and 3.14.
   `requires-python` is now `>=3.11`; the classifiers, CI test matrix, weekly
   refresh workflow, and ruff/black target versions were updated to match.

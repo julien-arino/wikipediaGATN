@@ -19,7 +19,7 @@ Comprehensive commercial datasets of the GATN exist (IATA, OAG, and similar prov
 
 The collected data is available in the [`data/public/`](https://github.com/julien-arino/wikipediaGATN/tree/main/data/public) directory. See ``data/public/README.md`` for a detailed description of the files.
 
-**What ships on PyPI.** As of the current release the PyPI wheel **bundles the pre-built networks** (the `.graphml`/`.gexf`/`.dot`/`.csv` graphs, the `.npz` adjacency matrices, the node lists, and `airports_information.csv`), so `pip install wikipediaGATN` is enough to load and analyse the global graphs. What is **not** on PyPI: the full per-airport raw JSON crawl (`data/public/airport_data/`) and the interactive Plotly `*.html` visualisations — clone the repository for those. See [Installation → Bundled network data](https://julien-arino.github.io/wikipediaGATN/installation.html#bundled-network-data).
+**What ships on PyPI.** As of the current release the PyPI wheel **bundles the pre-built networks** (the `.graphml`/`.gexf`/`.dot`/`.csv` graphs, the `.npz` adjacency matrices, the node lists, and `airports_information.csv`), so `pip install wikipediaGATN` is enough to load and analyse the global graphs. What is **not** on PyPI: the full per-airport raw JSON crawl (`data/public/airport_data/`, available in the repository) and the interactive Plotly `*.html` visualisations (hosted live on [GitHub Pages](https://julien-arino.github.io/wikipediaGATN/visualisations.html) and reproducible locally with `python -m wikipediaGATN.visualise_gatn`). See [Installation → Bundled network data](https://julien-arino.github.io/wikipediaGATN/installation.html#bundled-network-data).
 
 ## Network structure and semantics
 

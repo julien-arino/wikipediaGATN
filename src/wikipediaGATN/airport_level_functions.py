@@ -52,6 +52,7 @@ import requests
 from bs4 import BeautifulSoup
 from geopy.point import Point
 
+from ._http import create_retrying_session
 from ._meta import USER_AGENT
 from .paths import TEMP_RESULTS_DIR, escape_reserved_code
 
@@ -86,9 +87,9 @@ _API_URL = "https://en.wikipedia.org/w/api.php"
 # address so they can reach out if the bot misbehaves.
 _HEADERS = {"User-Agent": USER_AGENT}
 
-# Shared session — reuses TCP connections across all requests in a pipeline run.
-_SESSION = requests.Session()
-_SESSION.headers.update(_HEADERS)
+# Shared session — reuses TCP connections and retries HTTP 429 / Retry-After
+# and transient 5xx responses across all requests in a pipeline run.
+_SESSION = create_retrying_session(user_agent=USER_AGENT)
 
 # ---------------------------------------------------------------------------
 # spaCy model — loaded once; None if the model is not installed.
@@ -1672,8 +1673,6 @@ def build_url_to_codes_map(verbose: bool = False) -> dict:
     import os
     import urllib.parse
 
-    import requests
-
     from .paths import PUBLIC_DATA_DIR, TEMP_RESULTS_DIR
 
     if verbose:
@@ -1804,15 +1803,13 @@ def build_url_to_codes_map(verbose: bool = False) -> dict:
 
     canonical_map = {}
 
-    headers = {"User-Agent": USER_AGENT}
     for i in range(0, len(urls_to_resolve), 50):
         chunk = urls_to_resolve[i : i + 50]
         titles = [urllib.parse.unquote(url.split("/wiki/")[-1]) for url in chunk]
         titles_str = "|".join(titles)
         try:
-            r = requests.get(
+            r = _SESSION.get(
                 f"https://en.wikipedia.org/w/api.php?action=query&titles={titles_str}&redirects=1&format=json",
-                headers=headers,
                 timeout=10,
             )
             if r.status_code == 200:
@@ -1889,13 +1886,9 @@ def format_destinations_list(
             if not codes:
                 # Fallback: query Wikipedia API to see if this is a redirect to a known URL
                 try:
-                    import requests
-
-                    headers = {"User-Agent": USER_AGENT}
                     title = urllib.parse.unquote(d_url.split("/wiki/")[-1])
-                    r = requests.get(
+                    r = _SESSION.get(
                         f"https://en.wikipedia.org/w/api.php?action=query&titles={title}&redirects=1&format=json",
-                        headers=headers,
                         timeout=5,
                     )
                     if r.status_code == 200:
@@ -1972,8 +1965,6 @@ def _load_ourairports_data():
     import csv
     import os
 
-    import requests
-
     from .paths import PUBLIC_DATA_DIR
 
     ourairports_path = os.path.join(PUBLIC_DATA_DIR, "ourairports.csv")
@@ -1981,7 +1972,7 @@ def _load_ourairports_data():
         url = "https://davidmegginson.github.io/ourairports-data/airports.csv"
         try:
             print(f"Downloading OurAirports dataset from {url}...")
-            r = requests.get(url, timeout=30)
+            r = _SESSION.get(url, timeout=30)
             r.raise_for_status()
             # Ensure the destination directory exists before writing — on a
             # fresh data folder PUBLIC_DATA_DIR may not have been created yet.
@@ -2275,8 +2266,6 @@ def find_active_missing_airports(
     import os
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
-    import requests
-
     from .paths import TEMP_RESULTS_DIR
 
     if input_csv is None:
@@ -2311,8 +2300,7 @@ def find_active_missing_airports(
             return None
 
         try:
-            headers = {"User-Agent": USER_AGENT}
-            res = requests.get(url, headers=headers, timeout=10)
+            res = _SESSION.get(url, timeout=10)
             res.raise_for_status()
             html = res.text.lower()
             if (

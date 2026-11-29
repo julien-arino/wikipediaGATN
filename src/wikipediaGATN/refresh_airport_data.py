@@ -21,10 +21,8 @@ import time
 import urllib.parse
 from typing import Optional, Union
 
-import requests
 from dateutil import parser as dt_parser
 
-from ._meta import USER_AGENT
 from .airport_level_functions import (
     _API_URL,
     _SESSION,
@@ -406,7 +404,6 @@ def refresh_airport_file(
         all_dests = destinations + destinations_cargo
         unresolved = [d[1] for d in all_dests if len(d) >= 2 and d[1] not in url_map]
         if unresolved:
-            headers = {"User-Agent": USER_AGENT}
             for i in range(0, len(unresolved), 50):
                 chunk = unresolved[i : i + 50]
                 titles = [
@@ -414,9 +411,8 @@ def refresh_airport_file(
                 ]
                 titles_str = "|".join(titles)
                 try:
-                    r = requests.get(
+                    r = _SESSION.get(
                         f"https://en.wikipedia.org/w/api.php?action=query&titles={titles_str}&redirects=1&format=json",
-                        headers=headers,
                         timeout=10,
                     )
                     if r.status_code == 200:

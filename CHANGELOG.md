@@ -86,6 +86,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Consolidated every Wikipedia/Wikimedia request behind a single shared
   `User-Agent` with a real contact address and the actual package version,
   replacing the placeholder `julien.arino@example.com` and stale-version strings.
+- Added HTTP `429 Too Many Requests` / `Retry-After` and transient `5xx`
+  exponential-backoff retry handling (`src/wikipediaGATN/_http.py`) across the
+  shared Wikipedia session and IATA-recovery requests.
 - `__version__` is now read from the installed package metadata, so it can no
   longer drift from `pyproject.toml` (previously reported `0.1.1`).
 - Replaced emoji/Unicode glyphs in printed messages with ASCII tags to avoid

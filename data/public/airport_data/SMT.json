@@ -14,12 +14,26 @@
   "admin1_name": "Mato Grosso",
   "admin2_name": "Sinop",
   "wikipedia_url": "https://en.wikipedia.org/wiki/Sorriso_Airport",
-  "outdegree": 1,
-  "number_airlines": 1,
+  "outdegree": 2,
+  "number_airlines": 2,
   "airlines": [
-    "Azul Brazilian Airlines"
+    "Azul Brazilian Airlines",
+    "LATAM Brasil"
   ],
   "destinations": [
+    {
+      "city": "Brasília",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Brasília_International_Airport",
+      "codes": [
+        "BSB",
+        "SBBR",
+        "SBBR"
+      ],
+      "airlines": [
+        "LATAM Brasil"
+      ],
+      "seasonal": false
+    },
     {
       "city": "Campinas",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Viracopos_International_Airport",
@@ -37,6 +51,9 @@
   "airlines_destinations": {
     "Azul Brazilian Airlines": [
       "Campinas"
+    ],
+    "LATAM Brasil": [
+      "Brasília"
     ]
   },
   "outdegree_cargo": 0,
@@ -44,6 +61,6 @@
   "airlines_cargo": [],
   "destinations_cargo": [],
   "airlines_destinations_cargo": {},
-  "date-time-parse": "2026-08-09T01:14:12Z",
-  "date-time-wikidata": "2026-07-28T21:55:27Z"
+  "date-time-parse": "2026-11-29T04:59:16Z",
+  "date-time-wikidata": "2026-11-28T19:15:29Z"
 }

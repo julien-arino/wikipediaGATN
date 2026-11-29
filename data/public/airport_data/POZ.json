@@ -14,8 +14,8 @@
   "admin1_name": null,
   "admin2_name": "Powiat poznanski",
   "wikipedia_url": "https://en.wikipedia.org/wiki/Poznań–Ławica_Airport",
-  "outdegree": 69,
-  "number_airlines": 15,
+  "outdegree": 70,
+  "number_airlines": 16,
   "airlines": [
     "AirBaltic",
     "Enter Air",
@@ -31,7 +31,8 @@
     "Smartwings",
     "Swiss",
     "Swiss International Air Lines",
-    "Wizz Air"
+    "Wizz Air",
+    "World2Fly"
   ],
   "destinations": [
     {
@@ -704,6 +705,19 @@
       "seasonal": false
     },
     {
+      "city": "Phu Quoc",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Phu_Quoc_International_Airport",
+      "codes": [
+        "PQC",
+        "VVPQ",
+        "VVPQ"
+      ],
+      "airlines": [
+        "World2Fly"
+      ],
+      "seasonal": false
+    },
+    {
       "city": "Podgorica",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Podgorica_Airport",
       "codes": [
@@ -1055,13 +1069,36 @@
       "Rome–Fiumicino",
       "Tirana",
       "Verona"
+    ],
+    "World2Fly": [
+      "Phu Quoc"
     ]
   },
-  "outdegree_cargo": 0,
-  "number_airlines_cargo": 0,
-  "airlines_cargo": [],
-  "destinations_cargo": [],
-  "airlines_destinations_cargo": {},
-  "date-time-parse": "2026-11-08T03:49:59Z",
-  "date-time-wikidata": "2026-11-06T16:32:35Z"
+  "outdegree_cargo": 1,
+  "number_airlines_cargo": 1,
+  "airlines_cargo": [
+    "SprintAir"
+  ],
+  "destinations_cargo": [
+    {
+      "city": "Cologne/Bonn",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cologne_Bonn_Airport",
+      "codes": [
+        "CGN",
+        "EDDK",
+        "EDDK"
+      ],
+      "airlines": [
+        "SprintAir"
+      ],
+      "seasonal": false
+    }
+  ],
+  "airlines_destinations_cargo": {
+    "SprintAir": [
+      "Cologne/Bonn"
+    ]
+  },
+  "date-time-parse": "2026-11-29T04:58:43Z",
+  "date-time-wikidata": "2026-11-22T20:51:04Z"
 }

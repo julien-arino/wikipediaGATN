@@ -14,18 +14,42 @@
   "admin1_name": "Moskovskaya oblast'",
   "admin2_name": null,
   "wikipedia_url": "https://en.wikipedia.org/wiki/Zhukovsky_International_Airport",
-  "outdegree": 20,
-  "number_airlines": 7,
+  "outdegree": 21,
+  "number_airlines": 5,
   "airlines": [
-    "Armenian Airlines",
     "Belavia",
+    "Nile Air",
     "Red Wings Airlines",
-    "RusLine",
     "Somon Air",
-    "Southwind Airlines",
     "Ural Airlines"
   ],
   "destinations": [
+    {
+      "city": "Almaty",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Almaty_International_Airport",
+      "codes": [
+        "ALA",
+        "UAAA",
+        "UAAA"
+      ],
+      "airlines": [
+        "Ural Airlines"
+      ],
+      "seasonal": false
+    },
+    {
+      "city": "Astana",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Nursultan_Nazarbayev_International_Airport",
+      "codes": [
+        "NQZ",
+        "UACC",
+        "UACC"
+      ],
+      "airlines": [
+        "Ural Airlines"
+      ],
+      "seasonal": false
+    },
     {
       "city": "Baku",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Heydar_Aliyev_International_Airport",
@@ -35,7 +59,6 @@
         "UBBB"
       ],
       "airlines": [
-        "Red Wings Airlines",
         "Ural Airlines"
       ],
       "seasonal": false
@@ -54,28 +77,15 @@
       "seasonal": false
     },
     {
-      "city": "Beloyarsky",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Beloyarsk_Airport",
+      "city": "Bukhara",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Bukhara_Airport",
       "codes": [
-        "EYK",
-        "USHQ",
-        "USHQ"
+        "BHK",
+        "UZSB",
+        "UZSB"
       ],
       "airlines": [
-        "RusLine"
-      ],
-      "seasonal": false
-    },
-    {
-      "city": "Daşoguz",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Daşoguz_International_Airport",
-      "codes": [
-        "TAZ",
-        "UTAT",
-        "UTAT"
-      ],
-      "airlines": [
-        "Red Wings Airlines"
+        "Ural Airlines"
       ],
       "seasonal": false
     },
@@ -107,15 +117,15 @@
       "seasonal": false
     },
     {
-      "city": "Istanbul",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Istanbul_Airport",
+      "city": "Hurghada",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Hurghada_International_Airport",
       "codes": [
-        "IST",
-        "LTFM",
-        "LTFM"
+        "HRG",
+        "HEGN",
+        "HEGN"
       ],
       "airlines": [
-        "Southwind Airlines"
+        "Nile Air"
       ],
       "seasonal": false
     },
@@ -134,7 +144,7 @@
       "seasonal": false
     },
     {
-      "city": "Minsk",
+      "city": "Minsk-National",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Minsk_National_Airport",
       "codes": [
         "MSQ",
@@ -142,18 +152,30 @@
         "UMMS"
       ],
       "airlines": [
-        "Belavia",
-        "Red Wings Airlines"
+        "Belavia"
       ],
       "seasonal": false
     },
     {
-      "city": "Namangan",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Namangan_Airport",
+      "city": "Navoi",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Navoi_Airport",
       "codes": [
-        "NMA",
-        "UZFN",
-        "UTFN"
+        "NVI",
+        "UZSA",
+        "UZSA"
+      ],
+      "airlines": [
+        "Ural Airlines"
+      ],
+      "seasonal": false
+    },
+    {
+      "city": "Nukus",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Nukus_Airport",
+      "codes": [
+        "NCU",
+        "UZNN",
+        "UTNN"
       ],
       "airlines": [
         "Ural Airlines"
@@ -213,15 +235,15 @@
       "seasonal": false
     },
     {
-      "city": "Saransk",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Saransk_Airport",
+      "city": "Sharm El Sheikh",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Sharm_El_Sheikh_International_Airport",
       "codes": [
-        "SKX",
-        "UWPS",
-        "UWPS"
+        "SSH",
+        "HESH",
+        "HESH"
       ],
       "airlines": [
-        "Red Wings Airlines"
+        "Nile Air"
       ],
       "seasonal": false
     },
@@ -276,54 +298,36 @@
         "Ural Airlines"
       ],
       "seasonal": false
-    },
-    {
-      "city": "Yerevan",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Zvartnots_International_Airport",
-      "codes": [
-        "EVN",
-        "UDYZ",
-        "UDYZ"
-      ],
-      "airlines": [
-        "Armenian Airlines"
-      ],
-      "seasonal": false
     }
   ],
   "airlines_destinations": {
-    "Armenian Airlines": [
-      "Yerevan"
-    ],
     "Belavia": [
       "Minsk-National"
     ],
+    "Nile Air": [
+      "Hurghada",
+      "Sharm El Sheikh"
+    ],
     "Red Wings Airlines": [
-      "Baku",
       "Batumi",
-      "Daşoguz",
-      "Minsk",
       "Nyagan",
-      "Saransk",
       "Tbilisi",
       "Tel Aviv"
-    ],
-    "RusLine": [
-      "Beloyarsky"
     ],
     "Somon Air": [
       "Dushanbe",
       "Khujand"
     ],
-    "Southwind Airlines": [
-      "Istanbul"
-    ],
     "Ural Airlines": [
+      "Almaty",
+      "Astana",
       "Baku",
+      "Bukhara",
       "Dushanbe",
       "Fergana",
       "Khujand",
-      "Namangan",
+      "Navoi",
+      "Nukus",
       "Osh",
       "Qarshi",
       "Samarqand",
@@ -370,6 +374,6 @@
       "Nanjing"
     ]
   },
-  "date-time-parse": "2026-11-22T04:33:25Z",
-  "date-time-wikidata": "2026-11-18T09:55:41Z"
+  "date-time-parse": "2026-11-29T05:00:16Z",
+  "date-time-wikidata": "2026-11-25T12:28:09Z"
 }

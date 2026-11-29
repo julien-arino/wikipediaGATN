@@ -14,9 +14,10 @@
   "admin1_name": "Zanzibar North",
   "admin2_name": null,
   "wikipedia_url": "https://en.wikipedia.org/wiki/Abeid_Amani_Karume_International_Airport",
-  "outdegree": 56,
+  "outdegree": 53,
   "number_airlines": 41,
   "airlines": [
+    "Air Cairo",
     "Air France",
     "Air Tanzania",
     "Airlink",
@@ -30,6 +31,7 @@
     "Discover Airlines",
     "Edelweiss Air",
     "Egyptair",
+    "Enter Air",
     "Ethiopian Airlines",
     "Etihad Airways",
     "Flightlink Limited",
@@ -39,11 +41,9 @@
     "Global Aviation",
     "Hi Fly",
     "Israir",
-    "Jambojet",
     "KLM",
     "Kenya Airways",
     "LOT Polish Airlines",
-    "Malawi Airlines",
     "Neos",
     "Nordwind Airlines",
     "Oman Air",
@@ -185,6 +185,8 @@
         "Auric Air",
         "Coastal Aviation",
         "Flightlink Limited",
+        "KLM",
+        "Oman Air",
         "Precision Air",
         "Tropical Air",
         "ZanAir"
@@ -243,6 +245,20 @@
       "airlines": [
         "Condor",
         "Discover Airlines"
+      ],
+      "seasonal": false
+    },
+    {
+      "city": "Hurghada",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Hurghada_International_Airport",
+      "codes": [
+        "HRG",
+        "HEGN",
+        "HEGN"
+      ],
+      "airlines": [
+        "Air Cairo",
+        "Enter Air"
       ],
       "seasonal": false
     },
@@ -309,7 +325,6 @@
         "HRYR"
       ],
       "airlines": [
-        "Auric Air",
         "Rwandair"
       ],
       "seasonal": false
@@ -324,33 +339,8 @@
       ],
       "airlines": [
         "Air Tanzania",
-        "Auric Air"
-      ],
-      "seasonal": false
-    },
-    {
-      "city": "Kilwa Masoko",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Kilwa_Masoko_Airport",
-      "codes": [
-        "KIY",
-        "HTKI",
-        "HTKI"
-      ],
-      "airlines": [
-        "Coastal Aviation"
-      ],
-      "seasonal": false
-    },
-    {
-      "city": "Lilongwe",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Lilongwe_International_Airport",
-      "codes": [
-        "LLW",
-        "FWKI",
-        "FWKI"
-      ],
-      "airlines": [
-        "Malawi Airlines"
+        "Precision Air",
+        "Turkish Airlines"
       ],
       "seasonal": false
     },
@@ -379,19 +369,6 @@
         "Air Tanzania",
         "British Airways",
         "TUI Airways"
-      ],
-      "seasonal": false
-    },
-    {
-      "city": "Maasai Mara",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Maasai_Mara",
-      "codes": [
-        "iata code not found",
-        "icao code not found",
-        "gps code not found"
-      ],
-      "airlines": [
-        "Auric Air"
       ],
       "seasonal": false
     },
@@ -484,7 +461,7 @@
       ],
       "airlines": [
         "Fly540",
-        "Jambojet",
+        "Neos",
         "Rwandair",
         "Safarilink"
       ],
@@ -586,19 +563,6 @@
       "seasonal": false
     },
     {
-      "city": "Pangani",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Pangani_Airstrip",
-      "codes": [
-        "iata code not found",
-        "icao code not found",
-        "gps code not found"
-      ],
-      "airlines": [
-        "Auric Air"
-      ],
-      "seasonal": false
-    },
-    {
       "city": "Paris–Charles de Gaulle",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Charles_de_Gaulle_Airport",
       "codes": [
@@ -660,11 +624,11 @@
     },
     {
       "city": "Ruaha",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Ruaha_National_Park",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Msembe_Airstrip",
       "codes": [
         "iata code not found",
-        "icao code not found",
-        "gps code not found"
+        "HTMR",
+        "HTMR"
       ],
       "airlines": [
         "Auric Air"
@@ -774,7 +738,6 @@
         "HTTG"
       ],
       "airlines": [
-        "As Salaam Air",
         "Auric Air",
         "Coastal Aviation"
       ],
@@ -835,6 +798,9 @@
     }
   ],
   "airlines_destinations": {
+    "Air Cairo": [
+      "Hurghada"
+    ],
     "Air France": [
       "Paris–Charles de Gaulle"
     ],
@@ -858,20 +824,15 @@
     "As Salaam Air": [
       "Arusha",
       "Dar es Salaam",
-      "Pemba Island",
-      "Tanga"
+      "Pemba Island"
     ],
     "Auric Air": [
       "Arusha",
       "Dar es Salaam",
       "Entebbe",
       "Iringa",
-      "Kigali",
-      "Kilimanjaro",
-      "Maasai Mara",
       "Mafia Island",
       "Mikumi",
-      "Pangani",
       "Pemba Island",
       "Ruaha",
       "Saadani",
@@ -893,7 +854,6 @@
     "Coastal Aviation": [
       "Arusha",
       "Dar es Salaam",
-      "Kilwa Masoko",
       "Mafia Island",
       "Manyara",
       "Mwanza",
@@ -912,6 +872,9 @@
     ],
     "Egyptair": [
       "Cairo"
+    ],
+    "Enter Air": [
+      "Hurghada"
     ],
     "Ethiopian Airlines": [
       "Addis Ababa"
@@ -944,26 +907,22 @@
     "Israir": [
       "Tel Aviv"
     ],
-    "Jambojet": [
-      "Mombasa"
-    ],
     "Kenya Airways": [
       "Nairobi–Jomo Kenyatta"
     ],
     "KLM": [
-      "Amsterdam"
+      "Amsterdam",
+      "Dar es Salaam"
     ],
     "LOT Polish Airlines": [
       "Prague",
       "Warsaw–Chopin"
     ],
-    "Malawi Airlines": [
-      "Lilongwe"
-    ],
     "Neos": [
       "Bologna",
       "Catania",
       "Milan–Malpensa",
+      "Mombasa",
       "Prague",
       "Rome–Fiumicino",
       "Verona"
@@ -972,11 +931,13 @@
       "Moscow–Sheremetyevo"
     ],
     "Oman Air": [
+      "Dar es Salaam",
       "Muscat"
     ],
     "Precision Air": [
       "Arusha",
       "Dar es Salaam",
+      "Kilimanjaro",
       "Nairobi–Jomo Kenyatta",
       "Pemba Island"
     ],
@@ -1003,7 +964,8 @@
       "London–Gatwick"
     ],
     "Turkish Airlines": [
-      "Istanbul"
+      "Istanbul",
+      "Kilimanjaro"
     ],
     "Uganda Airlines": [
       "Entebbe"
@@ -1063,6 +1025,6 @@
       "Nairobi–Jomo Kenyatta"
     ]
   },
-  "date-time-parse": "2026-11-08T03:51:50Z",
-  "date-time-wikidata": "2026-10-24T17:31:19Z"
+  "date-time-parse": "2026-11-29T05:00:16Z",
+  "date-time-wikidata": "2026-11-26T01:58:15Z"
 }

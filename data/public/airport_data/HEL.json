@@ -2150,9 +2150,10 @@
       "Istanbul"
     ]
   },
-  "outdegree_cargo": 6,
-  "number_airlines_cargo": 5,
+  "outdegree_cargo": 11,
+  "number_airlines_cargo": 6,
   "airlines_cargo": [
+    "DHL Aviation",
     "FedEx Express",
     "Qatar Airways Cargo",
     "Sichuan Airlines Cargo",
@@ -2200,6 +2201,19 @@
       "seasonal": false
     },
     {
+      "city": "Copenhagen",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Copenhagen_Airport",
+      "codes": [
+        "CPH",
+        "EKCH",
+        "EKCH"
+      ],
+      "airlines": [
+        "DHL Aviation"
+      ],
+      "seasonal": false
+    },
+    {
       "city": "Doha",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Hamad_International_Airport",
       "codes": [
@@ -2209,6 +2223,19 @@
       ],
       "airlines": [
         "Qatar Airways Cargo"
+      ],
+      "seasonal": false
+    },
+    {
+      "city": "Frankfurt",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Frankfurt_Airport",
+      "codes": [
+        "FRA",
+        "EDDF",
+        "EDDF"
+      ],
+      "airlines": [
+        "Sichuan Airlines Cargo"
       ],
       "seasonal": false
     },
@@ -2226,6 +2253,32 @@
       "seasonal": false
     },
     {
+      "city": "Leipzig/Halle",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Leipzig/Halle_Airport",
+      "codes": [
+        "LEJ",
+        "EDDP",
+        "EDDP"
+      ],
+      "airlines": [
+        "DHL Aviation"
+      ],
+      "seasonal": false
+    },
+    {
+      "city": "Malmö",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Malmö_Airport",
+      "codes": [
+        "MMX",
+        "ESMS",
+        "ESMS"
+      ],
+      "airlines": [
+        "UPS Airlines"
+      ],
+      "seasonal": false
+    },
+    {
       "city": "Paris–Charles de Gaulle",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Paris–Charles_de_Gaulle",
       "codes": [
@@ -2237,9 +2290,26 @@
         "FedEx Express"
       ],
       "seasonal": false
+    },
+    {
+      "city": "Vilnius",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Vilnius_Airport",
+      "codes": [
+        "VNO",
+        "EYVI",
+        "EYVI"
+      ],
+      "airlines": [
+        "Turkish Cargo"
+      ],
+      "seasonal": false
     }
   ],
   "airlines_destinations_cargo": {
+    "DHL Aviation": [
+      "Copenhagen",
+      "Leipzig/Halle"
+    ],
     "FedEx Express": [
       "Paris–Charles de Gaulle"
     ],
@@ -2248,15 +2318,18 @@
       "Doha"
     ],
     "Sichuan Airlines Cargo": [
-      "Chengdu–Tianfu"
+      "Chengdu–Tianfu",
+      "Frankfurt"
     ],
     "Turkish Cargo": [
-      "Istanbul"
+      "Istanbul",
+      "Vilnius"
     ],
     "UPS Airlines": [
-      "Cologne/Bonn"
+      "Cologne/Bonn",
+      "Malmö"
     ]
   },
-  "date-time-parse": "2026-11-15T04:09:58Z",
-  "date-time-wikidata": "2026-11-15T03:45:47Z"
+  "date-time-parse": "2026-11-29T04:57:03Z",
+  "date-time-wikidata": "2026-11-26T10:35:34Z"
 }

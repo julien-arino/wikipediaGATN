@@ -12,6 +12,7 @@ self
 installation
 quickstart
 usage
+visualisations
 maintenance
 api
 ```

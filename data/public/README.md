@@ -40,10 +40,11 @@ See the [README "Network structure and semantics"](https://github.com/julien-ari
 
 ## Interactive Visualizations
 
-We generate interactive, standalone HTML figures using Plotly for both passenger and cargo networks:
-* **`...-plotly-geographic.html`**: A 2D interactive geographic map projection.
-* **`...-plotly-globe.html`**: An interactive 3D orthographic globe projection.
-* **`...-plotly-graph.html`**: A standard, non-geographic network topology layout.
+Interactive, standalone Plotly HTML figures (2D geographic map, 3D orthographic globe, and network topology layout for both passenger and cargo networks) are built automatically in CI and hosted on GitHub Pages at <https://julien-arino.github.io/wikipediaGATN/visualisations.html> rather than committed to git every week. To regenerate them locally into `data/public/`, run:
+
+```bash
+python -m wikipediaGATN.visualise_gatn
+```
 
 ## Matrices and Metadata
 

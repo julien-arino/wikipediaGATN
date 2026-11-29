@@ -66,8 +66,9 @@ jobs:
           python -m wikipediaGATN.refresh_airport_data --target all
           # Rebuilds the global connection lists, adjacency matrices, and graph files
           python -m wikipediaGATN.result_processing_network
-          # Updates the interactive HTML visualisations for all generated networks
-          python -m wikipediaGATN.visualise_gatn
+          # Note: interactive Plotly HTML visualisations are built and published
+          # to GitHub Pages by docs.yml when the refresh PR merges to main,
+          # rather than committed to git every week.
 
       - name: Validate the refreshed networks
         # Hard gate: fails the job (and so skips the PR) if the rebuild looks

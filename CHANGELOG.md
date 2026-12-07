@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
 ### Added
 - The PyPI wheel now **bundles the pre-built global networks** (passenger and
   cargo `.graphml`/`.gexf`/`.dot`/`.csv`, the `.npz` adjacency matrices,

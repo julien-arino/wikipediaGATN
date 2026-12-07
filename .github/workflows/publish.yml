@@ -1,0 +1,86 @@
+name: Publish to PyPI
+
+# Publishes the package to PyPI when a version tag (e.g. v0.2.0) is pushed.
+#
+# Release flow once this is set up:
+#   1. Bump `version` in pyproject.toml and date the CHANGELOG section.
+#   2. git commit -am "Release v0.2.0"
+#   3. git tag v0.2.0 && git push && git push --tags
+# Pushing the tag triggers this workflow, which builds the wheel/sdist and
+# uploads them to PyPI. You can also run it manually from the Actions tab
+# (workflow_dispatch) to re-publish the current committed version.
+#
+# Authentication uses PyPI Trusted Publishing (OIDC) -- no API token is stored
+# in the repository. See the one-time PyPI setup in docs/maintenance.md.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build:
+    name: Build distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check tag matches pyproject version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          tag="${GITHUB_REF#refs/tags/v}"
+          version="$(grep -m1 '^version' pyproject.toml | sed -E 's/.*"(.*)".*/\1/')"
+          echo "Tag: $tag | pyproject version: $version"
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Tag v$tag does not match pyproject.toml version $version. Bump the version before tagging."
+            exit 1
+          fi
+
+      - name: Build sdist and wheel
+        run: pipx run hatch build
+
+      - name: Verify the wheel bundles the pre-built networks
+        run: |
+          wheel="$(ls dist/*.whl)"
+          echo "Inspecting $wheel"
+          if ! python -m zipfile -l "$wheel" | grep -q "wikipediaGATN/_data/public/global-air-pax-network.graphml"; then
+            echo "::error::Wheel is missing the bundled network data (wikipediaGATN/_data/public/)."
+            exit 1
+          fi
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    # Only publish on an actual tag push, never on a manual run against an
+    # untagged commit.
+    if: startsWith(github.ref, 'refs/tags/')
+    environment:
+      name: pypi
+      url: https://pypi.org/project/wikipediaGATN/
+    permissions:
+      id-token: write  # required for Trusted Publishing (OIDC)
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

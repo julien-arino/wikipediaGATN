@@ -69,6 +69,69 @@ python -m wikipediaGATN.result_processing_network
 python -m wikipediaGATN.visualise_gatn
 ```
 
+## Releasing to PyPI
+
+Releases are published by a GitHub Action (`.github/workflows/publish.yml`) that
+triggers when a version tag is pushed. Authentication uses **PyPI Trusted
+Publishing** (OIDC), so no API token is stored in the repository or typed by
+hand.
+
+### Cutting a release
+
+1. **Bump the version** in `pyproject.toml` (e.g. `0.1.4` → `0.2.0`).
+2. **Update the changelog**: rename `## [Unreleased]` in `CHANGELOG.md` to the
+   new version and date (e.g. `## [0.2.0] - 2026-12-07`) and add a fresh empty
+   `[Unreleased]` section above it.
+3. **Commit, tag, and push**:
+
+   ```bash
+   git commit -am "Release v0.2.0"
+   git tag v0.2.0
+   git push && git push --tags
+   ```
+
+Pushing the `v0.2.0` tag runs the workflow, which:
+
+- checks that the tag matches the `version` in `pyproject.toml` (a mismatch
+  fails the build, so you can't ship a mislabelled release);
+- builds the sdist and wheel with `hatch build`;
+- verifies the wheel actually bundles the pre-built networks
+  (`wikipediaGATN/_data/public/`);
+- uploads both artifacts to PyPI.
+
+You can also run the **build** job manually from the Actions tab
+(`workflow_dispatch`) to check that a wheel builds; it only publishes on a real
+tag push.
+
+### One-time PyPI setup (Trusted Publishing)
+
+This must be done once by a PyPI owner/maintainer of the project before the
+first automated release:
+
+1. Sign in to [PyPI](https://pypi.org) and open the **wikipediaGATN** project →
+   **Settings** → **Publishing** → **Add a new pending/trusted publisher**
+   (under "GitHub").
+2. Fill in:
+   - **Owner**: `julien-arino`
+   - **Repository name**: `wikipediaGATN`
+   - **Workflow name**: `publish.yml`
+   - **Environment name**: `pypi`
+3. Save. From then on, tag pushes publish automatically with no token.
+
+> If you prefer to bootstrap before the project's first-ever upload, use PyPI's
+> "pending publisher" form (same fields) so the first release can create the
+> project.
+
+### Fallback: manual release
+
+If the Action is unavailable, you can publish from a clean checkout with an
+API token:
+
+```bash
+rm -rf dist && hatch build
+hatch publish          # username: __token__   password: <your PyPI API token>
+```
+
 ## Adding New Airports
 
 The current global dataset was initialized from a full crawl starting from Winnipeg (YWG). If you discover a missing airport, you can add it to the network by running a local search with that airport as a seed:
